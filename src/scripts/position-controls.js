@@ -33,9 +33,15 @@ export default class PositionControls extends H5P.EventDispatcher {
     this.keyStillDown = null; // Used to determine if movement key is held down.
 
     [
-      'handleMouseDown', 'handleMouseMove', 'handleMouseUp',
-      'handleTouchStart', 'handleTouchMove', 'handleTouchEnd',
-      'handleKeyDown', 'handleKeyUp', 'handleFocus'
+      'handleMouseDown',
+      'handleMouseMove',
+      'handleMouseUp',
+      'handleTouchStart',
+      'handleTouchMove',
+      'handleTouchEnd',
+      'handleKeyDown',
+      'handleKeyUp',
+      'handleFocus'
     ].forEach((listener) => {
       this[listener] = this[listener].bind(this);
     });
@@ -238,7 +244,9 @@ export default class PositionControls extends H5P.EventDispatcher {
    */
   handleTouchStart(event) {
     if (!this.start(
-      event.changedTouches[0].pageX, event.changedTouches[0].pageY, 'touch'
+      event.changedTouches[0].pageX,
+      event.changedTouches[0].pageY,
+      'touch'
     )) {
       return;
     }
@@ -303,8 +311,14 @@ export default class PositionControls extends H5P.EventDispatcher {
    */
   handleKeyDown(event) {
     const isArrowKey = [
-      'ArrowLeft', 'Numpad4', 'ArrowRight', 'Numpad6',
-      'ArrowUp', 'Numpad8', 'ArrowDown', 'Numpad2'
+      'ArrowLeft',
+      'Numpad4',
+      'ArrowRight',
+      'Numpad6',
+      'ArrowUp',
+      'Numpad8',
+      'ArrowDown',
+      'Numpad2'
     ].includes(event.code);
 
     if (!isArrowKey) {

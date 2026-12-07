@@ -1,5 +1,9 @@
 import {
-  CAMERA_NEAR, CAMERA_FAR, DEFAULT_FRICTION, DEFAULT_ROTATION_ORDER, MAX_PITCH
+  CAMERA_NEAR,
+  CAMERA_FAR,
+  DEFAULT_FRICTION,
+  DEFAULT_ROTATION_ORDER,
+  MAX_PITCH
 } from '@services/constants';
 import PositionControls from '@scripts/position-controls';
 import ZoomControls from '@scripts/zoom-controls';
@@ -41,13 +45,17 @@ export default class Initialization {
 
     this.css2dRenderer = new H5P.ThreeJS.CSS2DRenderer();
     this.css2dRenderer.domElement.classList.add(
-      'h5p-three-sixty-scene', 'h5p-three-sixty-2d', 'h5p-three-sixty-controls'
+      'h5p-three-sixty-scene',
+      'h5p-three-sixty-2d',
+      'h5p-three-sixty-controls'
     );
     this.element.append(this.css2dRenderer.domElement);
 
     this.css3dRenderer = new H5P.ThreeJS.CSS3DRenderer();
     this.css3dRenderer.domElement.classList.add(
-      'h5p-three-sixty-scene', 'h5p-three-sixty-3d', 'h5p-three-sixty-controls'
+      'h5p-three-sixty-scene',
+      'h5p-three-sixty-3d',
+      'h5p-three-sixty-controls'
     );
     this.element.append(this.css3dRenderer.domElement);
   }

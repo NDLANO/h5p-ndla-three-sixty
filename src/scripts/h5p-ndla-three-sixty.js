@@ -1,5 +1,8 @@
 import {
-  DEFAULT_RATIO, DEFAULT_ROTATION_ORDER, FOV_PANORAMA, FOV_SPHERE
+  DEFAULT_RATIO,
+  DEFAULT_ROTATION_ORDER,
+  FOV_PANORAMA,
+  FOV_SPHERE
 } from '@services/constants';
 
 import PositionControls from '@scripts/position-controls';
@@ -27,7 +30,8 @@ export default class NDLAThreeSixty extends H5P.EventDispatcher {
     super();
 
     Util.addMixins(
-      NDLAThreeSixty, [Initialization, SphereHandling]
+      NDLAThreeSixty,
+      [Initialization, SphereHandling]
     );
 
     this.options = Util.extend({
@@ -186,7 +190,8 @@ export default class NDLAThreeSixty extends H5P.EventDispatcher {
     // Resize renderers
     ['renderer', 'css2dRenderer', 'css3dRenderer'].forEach((renderer) => {
       this[renderer].setSize(
-        this.element.clientWidth, this.element.clientHeight
+        this.element.clientWidth,
+        this.element.clientHeight
       );
     });
   }
@@ -219,7 +224,8 @@ export default class NDLAThreeSixty extends H5P.EventDispatcher {
     element.addEventListener('focus', (event) => {
       if (!event.defaultPrevented && !this.preventCameraMovement) {
         this.setCameraPosition(
-          -threeElement.rotation.y, threeElement.rotation.x
+          -threeElement.rotation.y,
+          threeElement.rotation.x
         );
       }
 
@@ -246,7 +252,7 @@ export default class NDLAThreeSixty extends H5P.EventDispatcher {
         // Limit pitch for panorama
         if (this.options.isPanorama) {
           const MAX_PITCH = 0.42;
-          pitch = Math.max(Math.min(pitch, MAX_PITCH ), -MAX_PITCH);
+          pitch = Math.max(Math.min(pitch, MAX_PITCH), -MAX_PITCH);
         }
         
         NDLAThreeSixty.setElementPosition(threeElement, {

@@ -10,7 +10,9 @@ export default class SphereHandling {
   createSphere() {
     // Create a sphere surrounding the camera with the source texture
     const geometry = new H5P.ThreeJS.SphereGeometry(
-      DEFAULT_WORLD_RADIUS, this.options.segments, this.options.segments
+      DEFAULT_WORLD_RADIUS,
+      this.options.segments,
+      this.options.segments
     );
 
     this.applyToSphere(geometry);
@@ -22,8 +24,11 @@ export default class SphereHandling {
   createCylinder() {
     // Create a cylinder surrounding the camera with the source texture
     const geometry = new H5P.ThreeJS.CylinderGeometry(
-      DEFAULT_WORLD_RADIUS, DEFAULT_WORLD_RADIUS, DEFAULT_WORLD_RADIUS,
-      this.options.segments, this.options.segments,
+      DEFAULT_WORLD_RADIUS,
+      DEFAULT_WORLD_RADIUS,
+      DEFAULT_WORLD_RADIUS,
+      this.options.segments,
+      this.options.segments,
       true
     );
 
